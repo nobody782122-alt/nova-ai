@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <title>NOVA AI — Your thinking space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-top">
+        <a class="brand" href="#"><span class="brand-mark">✳</span><span>NOVA<span class="brand-ai"> AI</span></span></a>
+        <button class="icon-btn close-side" id="closeSide" aria-label="Close menu">×</button>
+      </div>
+      <button class="new-chat" id="newChat"><span>＋</span> New conversation</button>
+      <div class="history-heading">YOUR SPACE</div>
+      <div class="history-list" id="historyList"></div>
+      <div class="side-bottom">
+        <div class="profile"><div class="avatar">N</div><div><strong>Personal workspace</strong><small>Powered by Gemini</small></div></div>
+        <button class="theme-row" id="themeToggle"><span>◐</span><span>Switch appearance</span><span class="theme-state" id="themeState">Dark</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="openSide" aria-label="Open menu">☰</button>
+        <div class="mobile-brand"><span class="brand-mark">✳</span> NOVA <span class="brand-ai">AI</span></div>
+        <div class="model-pill"><span class="live-dot"></span> Gemini Flash</div>
+        <button class="icon-btn" id="topNewChat" aria-label="New chat">＋</button>
+      </header>
+
+      <section class="conversation" id="conversation">
+        <div class="welcome" id="welcome">
+          <div class="orb-wrap"><div class="orb"><span>✳</span></div></div>
+          <div class="eyebrow">A NEW WAY TO THINK</div>
+          <h1>What’s on your <span>mind?</span></h1>
+          <p>Ask anything. Explore ideas. Make something incredible.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Explain a difficult topic in simple words."><span>✧</span><b>Learn something</b><small>Make a complex topic simple</small></button>
+            <button class="suggestion" data-prompt="Help me come up with creative project ideas."><span>⌁</span><b>Get creative</b><small>Find your next big idea</small></button>
+            <button class="suggestion" data-prompt="Help me make a practical plan for my goals."><span>↗</span><b>Plan ahead</b><small>Turn goals into action</small></button>
+          </div>
+        </div>
+        <div class="messages" id="messages"></div>
+      </section>
+
+      <footer class="composer-area">
+        <div class="image-preview" id="imagePreview" hidden><img id="previewImg" alt="Selected image"><span id="imageName"></span><button id="removeImage" aria-label="Remove image">×</button></div>
+        <form class="composer" id="chatForm">
+          <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp" hidden>
+          <button class="tool-btn" type="button" id="attachBtn" aria-label="Attach image" title="Add image">＋</button>
+          <textarea id="promptInput" rows="1" placeholder="Message NOVA..." autocomplete="off"></textarea>
+          <button class="tool-btn mic-btn" type="button" id="micBtn" aria-label="Voice input" title="Voice input">♩</button>
+          <button class="send-btn" id="sendBtn" type="submit" aria-label="Send message">↑</button>
+        </form>
+        <div class="composer-note">NOVA can make mistakes. Check important information.</div>
+      </footer>
+    </main>
+  </div>
+  <div class="scrim" id="scrim"></div>
+  <div class="toast" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
