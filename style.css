@@ -5,3 +5,102 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-
 .messages{max-width:790px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:22px;padding-bottom:24px}.message{display:flex;gap:11px;align-items:flex-start;animation:appear .22s ease}.message.user{flex-direction:row-reverse}.message-avatar{width:30px;height:30px;border-radius:10px;flex-shrink:0;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#101629;font-weight:700;font-size:13px}.message.user .message-avatar{background:var(--panel2);color:var(--muted)}.bubble{max-width:min(85%,680px);font-size:14px;line-height:1.7;overflow-wrap:anywhere}.user .bubble{background:var(--user);border:1px solid var(--line);padding:11px 15px;border-radius:16px 5px 16px 16px}.assistant .bubble{padding:2px 2px;color:var(--text)}.bubble img{max-width:210px;max-height:170px;object-fit:cover;border-radius:12px;display:block;margin-bottom:8px}.bubble pre{white-space:pre-wrap;background:var(--panel);padding:12px;border-radius:10px;overflow:auto}.bubble p{margin:0 0 10px}.bubble p:last-child{margin-bottom:0}.typing{display:inline-flex;gap:4px;padding:8px}.typing i{width:6px;height:6px;background:var(--muted);border-radius:50%;animation:pulse 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 .composer-area{padding:10px 22px max(15px,env(safe-area-inset-bottom));width:100%;max-width:850px;margin:0 auto;flex-shrink:0}.composer{display:flex;align-items:flex-end;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:9px;box-shadow:var(--shadow)}.composer:focus-within{border-color:rgba(167,139,250,.55)}textarea{flex:1;resize:none;max-height:130px;min-height:39px;border:0;outline:0;background:transparent;color:var(--text);font:14px/1.5 "DM Sans";padding:9px 2px}textarea::placeholder{color:var(--muted)}.tool-btn{width:39px;height:39px;border:0;border-radius:12px;background:var(--panel2);color:var(--muted);font-size:21px;flex-shrink:0}.mic-btn{font-size:18px}.send-btn{width:39px;height:39px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#11182a;font-size:23px;font-weight:700;flex-shrink:0}.send-btn:disabled{opacity:.45}.composer-note{text-align:center;color:var(--muted);font-size:10px;margin-top:9px}.image-preview{display:flex;align-items:center;gap:9px;padding:8px 12px;margin-bottom:7px;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:11px;color:var(--muted)}.image-preview img{width:42px;height:42px;object-fit:cover;border-radius:7px}.image-preview button{margin-left:auto;border:0;background:none;color:var(--muted);font-size:21px}.scrim{display:none}.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--panel2);border:1px solid var(--line);padding:10px 15px;border-radius:12px;font-size:12px;transition:.2s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}@keyframes pulse{50%{opacity:.25;transform:translateY(-3px)}}@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:700px){.sidebar{position:fixed;inset:0 auto 0 0;width:min(300px,85vw);transform:translateX(-105%);transition:.25s;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.close-side{display:block}.scrim.show{display:block;position:fixed;inset:0;background:#03071499;z-index:4}.topbar{height:58px;padding:0 14px}.menu-btn{margin-right:auto}.mobile-brand{display:flex;position:absolute;left:50%;transform:translateX(-50%);gap:5px}.model-pill{display:none}.conversation{padding:18px 14px 12px}.welcome{margin:8vh auto 20px}.orb-wrap{height:88px}.orb{width:70px;height:70px;border-radius:24px}.suggestions{grid-template-columns:1fr;gap:8px}.suggestion{min-height:67px;display:grid;grid-template-columns:28px 1fr;grid-template-rows:1fr 1fr;column-gap:8px;padding:10px 13px}.suggestion>span{grid-row:1/3;align-self:center}.suggestion b{align-self:end}.suggestion small{align-self:start}.composer-area{padding:8px 10px max(10px,env(safe-area-inset-bottom))}.composer{border-radius:17px;gap:6px;padding:7px}.tool-btn,.send-btn{width:36px;height:36px}.bubble{font-size:13px}.messages{gap:18px}.welcome p{font-size:12px}.welcome h1{letter-spacing:-1.2px}}
+/* NOVA AI - Clean white and glass blue theme */
+
+:root,
+:root[data-theme="dark"],
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --panel2: #f0f7ff;
+  --text: #172b45;
+  --muted: #71849b;
+  --line: rgba(80, 150, 220, 0.16);
+  --accent: #398bd8;
+  --accent2: #62b5ed;
+  --user: rgba(190, 225, 255, 0.48);
+  --shadow: 0 8px 28px rgba(65, 135, 195, 0.09);
+}
+
+body {
+  background: #ffffff;
+  color: #172b45;
+}
+
+.sidebar,
+.topbar,
+.composer {
+  background: #ffffff;
+}
+
+.new-chat,
+.suggestion,
+.composer {
+  border: 1px solid rgba(80, 150, 220, 0.18);
+}
+
+.suggestion:hover {
+  background: #f1f8ff;
+}
+
+.user .bubble,
+.assistant .bubble {
+  background: rgba(194, 226, 255, 0.35);
+  border: 1px solid rgba(105, 175, 235, 0.2);
+  padding: 13px 16px;
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.message-avatar {
+  background: #dceeff;
+  color: #2879bd;
+}
+
+.user .message-avatar {
+  background: #eaf4ff;
+  color: #2879bd;
+}
+
+.bubble pre {
+  background: rgba(221, 239, 255, 0.65);
+  border: 1px solid rgba(90, 160, 220, 0.2);
+  border-radius: 14px;
+  padding: 15px;
+  overflow-x: auto;
+  white-space: pre;
+  color: #183b5c;
+}
+
+.bubble code {
+  font-family: "Courier New", monospace;
+  color: #1769a6;
+}
+
+.bubble p {
+  line-height: 1.8;
+}
+
+textarea {
+  color: #172b45;
+}
+
+textarea::placeholder {
+  color: #91a4b9;
+}
+
+.send-btn {
+  background: linear-gradient(135deg, #72baff, #398bd8);
+  color: white;
+}
+
+.orb {
+  background: linear-gradient(135deg, #b8e0ff, #5ca9ed);
+  box-shadow: 0 0 35px rgba(80, 160, 230, 0.2);
+}
+
+.scrim.show {
+  background: rgba(30, 65, 100, 0.25);
+}
