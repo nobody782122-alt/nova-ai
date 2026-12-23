@@ -147,6 +147,33 @@ if(chats.length){currentId=chats[0].id;renderHistory();renderMessages();}
 else createChat();
 const auth = firebase.auth();
 const googleProvider = new firebase.auth.GoogleAuthProvider();
+const accountBtn = $("accountBtn");
+const accountPanel = $("accountPanel");
+
+accountBtn.onclick = () => {
+  accountPanel.hidden = !accountPanel.hidden;
+};
+
+auth.onAuthStateChanged(user => {
+  $("loginScreen").style.display = user ? "none" : "flex";
+
+  if (user) {
+    $("accountName").textContent = user.displayName || "Google User";
+    $("accountEmail").textContent = user.email || "";
+    $("accountDetails").textContent = user.email || "";
+
+    if (user.photoURL) {
+      $("accountPhoto").src = user.photoURL;
+      $("accountPhoto").style.display = "block";
+      $("accountAvatar").style.display = "none";
+    }
+  }
+});
+
+$("signOutBtn").onclick = async () => {
+  await auth.signOut();
+  $("accountPanel").hidden = true;
+};
 
 auth.onAuthStateChanged(user => {
   $("loginScreen").style.display = user ? "none" : "flex";
