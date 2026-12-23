@@ -145,30 +145,18 @@ $("micBtn").onclick=()=>{
 renderHistory();
 if(chats.length){currentId=chats[0].id;renderHistory();renderMessages();}
 else createChat();
-
 const auth = firebase.auth();
 const googleProvider = new firebase.auth.GoogleAuthProvider();
 
+auth.onAuthStateChanged(user => {
+  $("loginScreen").style.display = user ? "none" : "flex";
+});
+
 $("googleLogin").onclick = async () => {
   try {
-    $("loginError").textContent = "Opening Google sign-in...";
-    await auth.signInWithRedirect(googleProvider);
+    $("loginError").textContent = "Connecting to Google...";
+    await auth.signInWithPopup(googleProvider);
   } catch (error) {
-    $("loginError").textContent = error.message;
+    $("loginError").textContent = error.code + ": " + error.message;
   }
 };
-
-auth.onAuthStateChanged(user => {
-  const loginScreen = $("loginScreen");
-
-  if (user) {
-    loginScreen.style.display = "none";
-  } else {
-    loginScreen.style.display = "flex";
-  }
-});
-
-auth.getRedirectResult().catch(error => {
-  $("loginError").textContent = error.message;
-});
-
