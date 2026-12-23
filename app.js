@@ -3,6 +3,50 @@ const messagesEl = $("messages"), welcome = $("welcome"), input = $("promptInput
 let chats = JSON.parse(localStorage.getItem("nova_chats") || "[]");
 let currentId = null, selectedImage = null, busy = false, recognition = null;
 const escapeHTML = (s) => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function renderFormattedContent(container, text) {
+  const blocks = [];
+  let html = escapeHTML(text || "");
+
+  html = html.replace(/```([a-zA-Z0-9+#.-]*)\n?([\s\S]*?)```/g, (_, language, code) => {
+    const index = blocks.push({ language: language || "Code", code }) - 1;
+    return `@@BLOCK${index}@@`;
+  });
+
+  html = html.replace(/`([^`\n]+)`/g, '<code class="inline-code">$1</code>');
+  html = html.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+  html = html.replace(/\n/g, "<br>");
+
+  blocks.forEach((block, index) => {
+    html = html.replace(`@@BLOCK${index}@@`, `
+      <div class="code-card">
+        <div class="code-header">
+          <span>${escapeHTML(block.language)}</span>
+          <button class="copy-code" type="button">Copy</button>
+        </div>
+        <pre><code>${escapeHTML(block.code)}</code></pre>
+      </div>
+    `);
+  });
+
+  container.innerHTML = html;
+
+  container.querySelectorAll(".copy-code").forEach((button, index) => {
+    button.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(blocks[index].code);
+        button.textContent = "Copied!";
+      } catch {
+        button.textContent = "Copy failed";
+      }
+    };
+  });
+
+  if (window.MathJax?.typesetPromise) {
+    window.MathJax.typesetPromise([container]).catch(() => {});
+  }
+}
+
 function saveChats(){ localStorage.setItem("nova_chats", JSON.stringify(chats)); renderHistory(); }
 function currentChat(){ return chats.find(c => c.id === currentId); }
 function createChat(){
