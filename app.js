@@ -181,9 +181,14 @@ auth.onAuthStateChanged(user => {
 
 $("googleLogin").onclick = async () => {
   try {
-    $("loginError").textContent = "Connecting to Google...";
+    $("loginError").textContent = "";
     await auth.signInWithPopup(googleProvider);
   } catch (error) {
-    $("loginError").textContent = error.code + ": " + error.message;
+    if (error.code === "auth/popup-closed-by-user") {
+      $("loginError").textContent = "";
+      return;
+    }
+
+    $("loginError").textContent = error.message;
   }
 };
