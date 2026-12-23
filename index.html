@@ -36,7 +36,26 @@
       <div class="history-heading">YOUR SPACE</div>
       <div class="history-list" id="historyList"></div>
       <div class="side-bottom">
-        <div class="profile"><div class="avatar">N</div><div><strong>Personal workspace</strong><small>Powered by Gemini</small></div></div>
+        <div class="profile" id="accountProfile">
+  <img id="accountPhoto" src="" alt="Profile"
+       style="width:38px;height:38px;border-radius:50%;display:none;">
+  <div class="avatar" id="accountAvatar">N</div>
+  <div>
+    <strong id="accountName">My Account</strong>
+    <small id="accountEmail">Google account</small>
+  </div>
+</div>
+
+<button class="theme-row" id="accountBtn">
+  <span>👤</span>
+  <span>Account management</span>
+  <span>›</span>
+</button>
+
+<div id="accountPanel" hidden style="padding:12px;">
+  <p id="accountDetails"></p>
+  <button id="signOutBtn" type="button">Sign out</button>
+</div>
         <button class="theme-row" id="themeToggle"><span>◐</span><span>Switch appearance</span><span class="theme-state" id="themeState">Dark</span></button>
       </div>
     </aside>
