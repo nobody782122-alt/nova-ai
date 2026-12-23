@@ -96,7 +96,7 @@ app.post("/api/chat", rateLimit, async (req, res) => {
     }
 
     const stream = await ai.models.generateContentStream({
-      model: "gemini-2.5-flash",
+      model: "gemini-3.5-flash-lite",
       contents,
       config: {
         systemInstruction:
