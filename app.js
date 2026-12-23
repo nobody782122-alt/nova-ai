@@ -28,7 +28,10 @@ function addMessage(role,text,imageData=null){
   const avatar=document.createElement("div"); avatar.className="message-avatar"; avatar.textContent=role==="user"?"Y":"✳";
   const bubble=document.createElement("div"); bubble.className="bubble";
   if(imageData){const img=document.createElement("img");img.src=imageData;img.alt="Uploaded image";bubble.append(img);}
-  const content=document.createElement("div"); content.textContent=text||""; bubble.append(content);
+  const content=document.createElement("div");
+content.className="message-content";
+renderFormattedContent(content,text||"");
+bubble.append(content);
   row.append(avatar,bubble); messagesEl.append(row); scrollBottom(); return content;
 }
 function scrollBottom(){const c=$("conversation");c.scrollTop=c.scrollHeight;}
