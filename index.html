@@ -23,44 +23,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 </head>
   
-<div id="loginScreen" style="
-  position:fixed;
-  inset:0;
-  z-index:99999;
-  background:#ffffff;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:24px;
-  font-family:Arial,sans-serif;
-">
-  <div style="
-    width:100%;
-    max-width:360px;
-    text-align:center;
-    padding:30px 22px;
-    border:1px solid #dcecff;
-    border-radius:24px;
-    background:#f5faff;
-  ">
-    <h1 style="color:#2879bd;font-size:32px;">✳ NOVA AI</h1>
-    <p style="color:#64748b;">Your personal AI assistant</p>
-    <h2 style="color:#183b5c;">Welcome back!</h2>
-    <p style="color:#71849b;">Sign in to continue</p>
-    <button id="googleLogin" style="
-      width:100%;
-      padding:14px;
-      border:1px solid #cbd5e1;
-      border-radius:12px;
-      background:white;
-      color:#24364b;
-      font-size:15px;
-      font-weight:bold;
-      cursor:pointer;
-    ">Continue with Google</button>
-    <p id="loginError" style="color:#dc2626;font-size:13px;"></p>
-  </div>
-</div>
+
   
 <body>
   <div class="app">
@@ -117,6 +80,44 @@
   <div class="scrim" id="scrim"></div>
   <div class="toast" id="toast"></div>
   
+  <div id="loginScreen" style="
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  background:#ffffff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  font-family:Arial,sans-serif;
+">
+  <div style="
+    width:100%;
+    max-width:360px;
+    text-align:center;
+    padding:30px 22px;
+    border:1px solid #dcecff;
+    border-radius:24px;
+    background:#f5faff;
+  ">
+    <h1 style="color:#2879bd;font-size:32px;">✳ NOVA AI</h1>
+    <p style="color:#64748b;">Your personal AI assistant</p>
+    <h2 style="color:#183b5c;">Welcome back!</h2>
+    <p style="color:#71849b;">Sign in to continue</p>
+    <button id="googleLogin" style="
+      width:100%;
+      padding:14px;
+      border:1px solid #cbd5e1;
+      border-radius:12px;
+      background:white;
+      color:#24364b;
+      font-size:15px;
+      font-weight:bold;
+      cursor:pointer;
+    ">Continue with Google</button>
+    <p id="loginError" style="color:#dc2626;font-size:13px;"></p>
+  </div>
+  </div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 
