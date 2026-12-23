@@ -76,6 +76,24 @@
   </div>
   <div class="scrim" id="scrim"></div>
   <div class="toast" id="toast"></div>
-  <script src="/app.js"></script>
+  
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyCM4F3EUc7cBergw5IfLvYpTHLqGIJv8d8",
+    authDomain: "nova-login-96235.firebaseapp.com",
+    projectId: "nova-login-96235",
+    storageBucket: "nova-login-96235.firebasestorage.app",
+    messagingSenderId: "1024411957431",
+    appId: "1:1024411957431:web:068f139d8f65fd5957f532"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+</script>
+
+<script src="/app.js"></script>
+  
 </body>
 </html>
