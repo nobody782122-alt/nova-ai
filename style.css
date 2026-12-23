@@ -104,3 +104,12 @@ textarea::placeholder {
 .scrim.show {
   background: rgba(30, 65, 100, 0.25);
 }
+.message-content mjx-container[display="true"] {
+overflow-x: auto;
+overflow-y: hidden;
+padding: 12px;
+margin: 12px 0 !important;
+border-radius: 12px;
+background: rgba(215, 237, 255, 0.55);
+}
+</CodeBlock>
