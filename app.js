@@ -64,7 +64,8 @@ async function sendMessage(text){
     const reader=response.body.getReader(), decoder=new TextDecoder();
     let answer="";
     while(true){const {value,done}=await reader.read();if(done)break;answer+=decoder.decode(value,{stream:true});assistantContent.textContent=answer;scrollBottom();}
-    chat.messages.push({role:"assistant",text:answer});chat.updated=Date.now();saveChats();
+    renderFormattedContent(assistantContent,answer);
+chat.messages.push({role:"assistant",text:answer});chat.updated=Date.now();saveChats();
     if(!answer)assistantContent.textContent="I couldn't generate a response. Please try again.";
   }catch(err){assistantContent.textContent="Sorry — "+err.message;toast(err.message);}
   finally{busy=false;$("sendBtn").disabled=false;input.focus();}
