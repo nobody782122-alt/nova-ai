@@ -23,7 +23,7 @@ function rateLimit(req, res, next) {
   const now = Date.now();
 
   const recent = (usage.get(key) || []).filter(
-    (time) => now - time < 60000
+    time => now - time < 60000
   );
 
   if (recent.length >= 20) {
@@ -53,7 +53,7 @@ app.post("/api/chat", rateLimit, async (req, res) => {
       });
     }
 
-    const contents = messages.map((m) => {
+    const contents = messages.map(m => {
       const role = m.role === "assistant" ? "model" : "user";
       const parts = [];
 
@@ -87,7 +87,7 @@ app.post("/api/chat", rateLimit, async (req, res) => {
       }
 
       return { role, parts };
-    }).filter((m) => m.parts.length > 0);
+    }).filter(m => m.parts.length > 0);
 
     if (contents.length === 0) {
       return res.status(400).json({
@@ -100,7 +100,17 @@ app.post("/api/chat", rateLimit, async (req, res) => {
       contents,
       config: {
         systemInstruction:
-          "You are NOVA, a helpful and friendly AI assistant. Give clear, accurate answers and adapt explanations to the user."
+          "You are NOVA, a helpful and friendly AI assistant. " +
+          "You can search the web using Google Search. " +
+          "For current prices, live information, news, weather and recent events, " +
+          "use Google Search instead of guessing. " +
+          "Clearly mention when information is current and give accurate answers. " +
+          "Give clear explanations and adapt to the user.",
+        tools: [
+          {
+            googleSearch: {}
+          }
+        ]
       }
     });
 
