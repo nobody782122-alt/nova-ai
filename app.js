@@ -1,7 +1,9 @@
 const $ = (id) => document.getElementById(id);
 const messagesEl = $("messages"), welcome = $("welcome"), input = $("promptInput");
-let chats = JSON.parse(localStorage.getItem("nova_chats") || "[]");
+let chats = [];
 let currentId = null, selectedImage = null, busy = false, recognition = null;
+let currentUser = null;
+const db = firebase.firestore();
 const escapeHTML = (s) => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 function renderFormattedContent(container, text) {
