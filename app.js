@@ -49,7 +49,24 @@ function renderFormattedContent(container, text) {
   }
 }
 
-function saveChats(){ localStorage.setItem("nova_chats", JSON.stringify(chats)); renderHistory(); }
+async function saveChats(){
+  if (!currentUser) return;
+
+  try {
+    await db.collection("users")
+      .doc(currentUser.uid)
+      .collection("chats")
+      .doc(currentId)
+      .set({
+        ...chats.find(c => c.id === currentId),
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    renderHistory();
+  } catch (error) {
+    console.error("Cloud save failed:", error);
+    alert("Could not save chats to cloud.");
+  }
+}
 function currentChat(){ return chats.find(c => c.id === currentId); }
 function createChat(){
   const chat={id:crypto.randomUUID(),title:"New conversation",messages:[],updated:Date.now()};
